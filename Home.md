@@ -137,11 +137,10 @@ Open <INSTALL_DIR>/config
 
 ## Shards Info
 Let's get information about our shards. We use a `cat` API for this - short for Compact and Aligned Text. 
-[NOTE]
-Note that `cat` API is for our convenience, not for a programmatic consumption.
+> Note that `cat` API is for our convenience, not for a programmatic consumption.
  
 `GET _cat/shards?v` which will result in:
-[[images/cat_shards_info.png]]
+[[/images/cat_shards_info.png]]
 
 
 
