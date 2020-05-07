@@ -265,6 +265,9 @@ PUT covid/_doc/3
 Now let's run some simple queries:
 
 ```
+First fetch the number of documents we have in `covid` index (should be 4 documents)
+GET covid/_count
+
 // Fetch Italy's covid stats
 GET covid/_search
 {
@@ -274,6 +277,34 @@ GET covid/_search
     }
   }
 }
+
+// Fetch countries whose death tool is between 25k to 50k
+GET covid/_search
+{
+  "query": {
+    "range": {
+      "deaths": {
+        "gte": 25000,
+        "lte": 50000
+      }
+    }
+  }
+}
+
+// Total number of deaths so far (from our four countries, of course)
+GET covid/_search
+{
+  "size": 0, 
+  "aggs": {
+    "total_deaths": {
+      "sum": {
+        "field": "deaths"
+      }
+    }
+  }
+}
+
 ```
+Beautiful. We got the minimal setup up and running. Well done!
 
 
