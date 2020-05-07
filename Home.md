@@ -52,7 +52,7 @@ Once the server was up and running, let's check out the status by visiting `http
 ```
 Now, let's test the Kibana tool too, as mentioned in the next section.
 
-### Install Kibana on WindowsOS
+### Install Kibana on Windows OS
 
 * Unpack the Kibana binary to your favorite folder
 * cd <KIBANA_INSTALL_DIR>/bin
@@ -64,7 +64,7 @@ You will see a message like below in the command prompt console.
   log   [12:41:36.302] [info][listening] Server running at http://localhost:5601
   log   [12:41:36.453] [info][server][Kibana][http] http server running at http://localhost:5601
 ```
-![Kibana Web Application ](/images/kibana_command_prompt.png)
+![Kibana Web Application ](https://github.com/madhusudhankonda/elasticsearch-first-steps/blob/master/images/kibana_command_prompt.png)
 
 ### Sanity Test
 Once the Kibana web app was up and running, visit `http://localhost:5601`. This should take you to a Web UI, home of Kibana. If you see a beautiful UI on your browser, your Kibana tool is all set and ready to go!
