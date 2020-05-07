@@ -208,13 +208,16 @@ GET covid/_doc/1
   }
 }
 ```
+
+### Search for the document
+
 Of course you can ask it using the empty search command too:
 ```
 GET covid/_search
 {
 }
 
-//
+// Response
 {
   "_index" : "covid",
   "_type" : "_doc",
@@ -234,6 +237,8 @@ GET covid/_search
 The empty search command is asking the server to fetch ALL the documents
 
 > We are using Search API with the endpoint `_search`
+
+### Prepare Data for Simple Search 
 
 Of course you can do a simple search, for that let's index few more documents (we can use `_bulk` API for indexing larger datasets - we will see `_bulk` API later):
 
@@ -264,6 +269,7 @@ PUT covid/_doc/3
 ```
 Now let's run some simple queries:
 
+### Search Queries
 ```
 First fetch the number of documents we have in `covid` index (should be 4 documents)
 GET covid/_count
