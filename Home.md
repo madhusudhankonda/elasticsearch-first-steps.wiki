@@ -267,6 +267,10 @@ PUT covid/_doc/3
   "deaths":29684
 }
 ```
+> The above commands all have PUT method prefixed and an ID supplied with it! 
+
+You can index a document using POST method too, in which case you don't need to provide the ID: `POST covid/_doc` will index a document as expected. The only difference is that the POST method will generate an ID for us (an UUID) while we need to supply with an ID when using PUT method.
+
 Now let's run some simple queries:
 
 ### Search Queries
@@ -313,4 +317,10 @@ GET covid/_search
 ```
 Beautiful. We got the minimal setup up and running. Well done!
 
+### Delete the Document with an ID
 
+We can delete the documents using DELETE http method: `DELETE covid/_doc/4`
+
+
+## Exercise 1
+Index a document with two fields - `title` and `release_date`
