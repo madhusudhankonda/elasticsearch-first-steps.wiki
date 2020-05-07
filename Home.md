@@ -1,7 +1,7 @@
 # Elasticsearch First Steps
 Welcome to the Elasticsearch First Steps Online Live Training
 
-This is the project and resources accompnaying the Elasticsearch First Steps Live Online Ttraining on O'Reilly on 11th May 2020. 
+This is the project and resources accompanying the Elasticsearch First Steps Live Online training on O'Reilly on 11th May 2020. 
 
 https://learning.oreilly.com/live-training/courses/elasticsearch-first-steps/0636920387459/
 
@@ -23,14 +23,14 @@ Click on the Downloads for the appropriate binary for your Operating System. *We
 ### Install Elasticsearch on Windows OS
 This step is for Windows OS, please look at the Elastic link for the instructions for other OSs.
 
-* Unpack the binary to your favourite folder
+* Unpack the binary to your favorite folder
 * cd <ELASTICSEARCH_INSTALL_DIR>/bin
 * Execute the batch file:
 `elasticsearch.bat`
 You will see a message like 'Server started' in the command prompt console.
 
 ### Sanity Test
-Once the server was up and running, let's check out the status by visiting `http://localhost:9200` on your internet browser. This should provide a JSON respone on the browser like the following:
+Once the server was up and running, let's check out the status by visiting `http://localhost:9200` on your internet browser. This should provide a JSON response on the browser like the following:
 ```JSON
 {
   "name" : "HOMESERVER",
@@ -54,7 +54,7 @@ Now, let's test the Kibana tool too, as mentioned in the next section.
 
 ### Install Kibana on WindowsOS
 
-* Unpack the Kibana binary to your favourite folder
+* Unpack the Kibana binary to your favorite folder
 * cd <KIBANA_INSTALL_DIR>/bin
 * Execute the batch file:
 `kibana.bat`
@@ -75,7 +75,7 @@ Let's issue a simple command to check the state of the cluster. Go to Kibaba, on
 ```json
 GET _cluster/health
 ```
-This should respnd with
+This should respond with
 ```json
 {
   "cluster_name" : "elasticsearch",
@@ -129,15 +129,18 @@ This will start the additional node in the server. Let's issue the same cluster 
 ```
 As the second node was started and joined the existing cluster named `elasticsearch`, the status of the cluster is now `green`
 
-## Elastisearch and Kibana Configuration
+## Elasticsearch and Kibana Configuration
 
 Going through the configuration of the servers will be helpful.
 
 Open <INSTALL_DIR>/config
 
 ## Shards Info
-Let's get information baout our shards. shards Compact and Aligned Text (CAT API)
+Let's get information about our shards. shards Compact and Aligned Text (CAT API):
+```
 GET _cat/shards?v
+![Shards Info in Human Readable Form](/images/cat_shards_info.png)
+
 
 
 
