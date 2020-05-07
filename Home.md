@@ -133,14 +133,76 @@ As the second node was started and joined the existing cluster named `elasticsea
 
 Going through the configuration of the servers will be helpful.
 
-Open <INSTALL_DIR>/config
+Open <ELASTICSEARCH_INSTALL_DIR>/config
 
 ## Shards Info
 Let's get information about our shards. We use a `cat` API for this - short for Compact and Aligned Text. 
-> Note that `cat` API is for our convenience, not for a programmatic consumption.
+> The `cat` API is for our convenience, not for a programmatic consumption.
  
 `GET _cat/shards?v` which will result in:
+
 [[/images/cat_shards_info.PNG]]
+
+## Indexing a Sample Document
+
+It's time to start playing with the server. Let's start indexing a sample document.
+
+Head over to DevTools tab in Kibana and issue the following command:
+
+```
+PUT covid/_doc/1
+{
+  "country":"united kingdom",
+  "date":"2020-05-07",
+  "cases":201101,
+  "deaths":30076
+}
+```
+If this request is successful, you'll see a response on the right side pane of Kibana as shown here:
+
+```
+{
+  "_index" : "covid",
+  "_type" : "_doc",
+  "_id" : "1",
+  "_version" : 1,
+  "result" : "created",
+  "_shards" : {
+    "total" : 2,
+    "successful" : 2,
+    "failed" : 0
+  },
+  "_seq_no" : 6,
+  "_primary_term" : 1
+}
+```
+Yay! We have indexed our first document into Elasticsearch. 
+
+The index `covid` which collects all the data about our covid cases and deaths is auto-magically created for us! 
+
+Let's retrieve the same document by asking the server gently:
+
+```
+// Request
+GET covid/_doc/1
+
+//Response
+{
+  "_index" : "covid",
+  "_type" : "_doc",
+  "_id" : "1",
+  "_version" : 2,
+  "_seq_no" : 7,
+  "_primary_term" : 1,
+  "found" : true,
+  "_source" : {
+    "country" : "united kingdom",
+    "date" : "2020-05-07",
+    "cases" : 201101,
+    "deaths" : 30076
+  }
+}
+```
 
 
 
