@@ -68,6 +68,9 @@ You will see a message like below in the command prompt console.
 
 [Kibana Web Application](https://github.com/madhusudhankonda/elasticsearch-first-steps/tree/master/images/kibana_command_prompt.PNG)
 
+[Kibana](/images/kibana_command_prompt.PNG))
+[[/images/kibana_command_prompt.PNG]]
+
 ### Sanity Test
 Once the Kibana web app was up and running, visit `http://localhost:5601`. This should take you to a Web UI, home of Kibana. If you see a beautiful UI on your browser, your Kibana tool is all set and ready to go!
 
