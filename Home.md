@@ -262,6 +262,18 @@ PUT covid/_doc/3
   "deaths":29684
 }
 ```
+Now let's run some simple queries:
 
+```
+// Fetch Italy's covid stats
+GET covid/_search
+{
+  "query": {
+    "term": {
+      "country": "italy"
+    }
+  }
+}
+```
 
 
