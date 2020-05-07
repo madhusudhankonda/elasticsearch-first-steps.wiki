@@ -142,8 +142,11 @@ Let's get information about our shards. We use a `cat` API for this - short for 
 `GET _cat/shards?v` which will result in:
 
 [[/images/cat_shards_info.PNG]]
+## Playing with the Server
 
-## Indexing a Sample Document
+We have our Server and Kibana ready, so let's put these tools to work.
+
+### Indexing a Sample Document
 
 It's time to start playing with the server. Let's start indexing a sample document.
 
@@ -152,10 +155,10 @@ Head over to DevTools tab in Kibana and issue the following command:
 ```
 PUT covid/_doc/1
 {
-  "country":"united kingdom",
+  "country":"united states of america",
   "date":"2020-05-07",
-  "cases":201101,
-  "deaths":30076
+  "cases":1266434,
+  "deaths":74947
 }
 ```
 If this request is successful, you'll see a response on the right side pane of Kibana as shown here:
@@ -180,6 +183,8 @@ Yay! We have indexed our first document into Elasticsearch.
 
 The index `covid` which collects all the data about our covid cases and deaths is auto-magically created for us! 
 
+### Retrieving the Document by ID 
+
 Let's retrieve the same document by asking the server gently:
 
 ```
@@ -191,19 +196,72 @@ GET covid/_doc/1
   "_index" : "covid",
   "_type" : "_doc",
   "_id" : "1",
-  "_version" : 2,
-  "_seq_no" : 7,
+  "_version" : 1,
+  "_seq_no" : 0,
   "_primary_term" : 1,
   "found" : true,
   "_source" : {
-    "country" : "united kingdom",
+    "country" : "united states of america",
     "date" : "2020-05-07",
-    "cases" : 201101,
-    "deaths" : 30076
+    "cases" : 1266434,
+    "deaths" : 74947
   }
 }
 ```
+Of course you can ask it using the empty search command too:
+```
+GET covid/_search
+{
+}
 
+//
+{
+  "_index" : "covid",
+  "_type" : "_doc",
+  "_id" : "1",
+  "_version" : 1,
+  "_seq_no" : 0,
+  "_primary_term" : 1,
+  "found" : true,
+  "_source" : {
+    "country" : "united states of america",
+    "date" : "2020-05-07",
+    "cases" : 1266434,
+    "deaths" : 74947
+  }
+}
+```
+The empty search command is asking the server to fetch ALL the documents
+
+> We are using Search API with the endpoint `_search`
+
+Of course you can do a simple search, for that let's index few more documents (we can use `_bulk` API for indexing larger datasets - we will see `_bulk` API later):
+
+```
+PUT covid/_doc/2
+{
+  "country":"united kingdom",
+  "date":"2020-05-07",
+  "cases":201101,
+  "deaths":30076
+}
+
+PUT covid/_doc/4
+{
+  "country":"spain",
+  "date":"2020-05-07",
+  "cases":256855,
+  "deaths":26070
+}
+
+PUT covid/_doc/3
+{
+  "country":"italy",
+  "date":"2020-05-07",
+  "cases":214457,
+  "deaths":29684
+}
+```
 
 
 
