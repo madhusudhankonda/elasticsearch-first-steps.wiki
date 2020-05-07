@@ -317,9 +317,95 @@ GET covid/_search
 ```
 Beautiful. We got the minimal setup up and running. Well done!
 
-### Delete the Document with an ID
+### Deleting a Document
 
 We can delete the documents using DELETE http method: `DELETE covid/_doc/4`
+
+Of course `DELETE covid` will blow off your entire index :)
+
+### Adding Additional Fields
+
+We wish to add additional fields to our covid data, like critical and recovered. Similar to a NoSQL data store, Elasticsearch let's you add the additional fields without moaning. All we got to do is add those fields and shove it in :
+
+```
+PUT covid/_doc/5
+{
+  "country":"france",
+  "date":"2020-05-07",
+  "cases":174191,
+  "deaths":25809,
+  "recovered":53972,
+  "critical":3147
+}
+
+GET covid/_doc/5
+
+// Response
+{
+  "_index" : "covid",
+  "_type" : "_doc",
+  "_id" : "5",
+  "_version" : 2,
+  "_seq_no" : 9,
+  "_primary_term" : 1,
+  "found" : true,
+  "_source" : {
+    "country" : "france",
+    "date" : "2020-05-07",
+    "cases" : 174191,
+    "deaths" : 25809,
+    "recovered" : 53972,
+    "critical" : 3147
+  }
+}
+```
+
+## Mapping
+
+Before we wind up this lesson, let's check one last thing. Weren't you curious how Elasticsearch deduces the types of these fields? That's where the field mapping comes into picture. 
+
+Let's check the mapping of new index for iPhones: 
+
+```
+PUT iphones/_doc/1
+{
+  "model":"iPhone",
+  "release_date":"29-06-2007"
+}
+```
+The release date is, as you'd expect, a date type. In reality, it is treated as a text field as Elasticsearch can only derive if the data is in `YYYY-MM-dd` or `YYYY/mm/dd`. Let's check the mapping what Elasticsearch derived from the above input. We can execute `_mapping` api:
+
+```
+// Fetching the schema 
+GET iphones/_mapping
+{
+  "iphones" : {
+    "mappings" : {
+      "properties" : {
+        "model" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        },
+        "release_date" : {
+          "type" : "text",
+          "fields" : {
+            "keyword" : {
+              "type" : "keyword",
+              "ignore_above" : 256
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
+The `release_date` is surely not a `date` type! This is the reason why I advise you to create mappings before hand.
 
 
 ## Exercise 1
