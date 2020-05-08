@@ -409,10 +409,10 @@ The `release_date` is surely not a `date` type! This is the reason why I advise 
 
 
 ## Exercise 1
-Index a document with two fields - `title`, `rating`, `synopsis` and `release_date` for a movie Godfather (search IMDB for info)
+Index a document with four fields - `title`, `rating`, `synopsis` and `release_date` for a movie Godfather (search IMDB for info). Fetch the document (remember, the UUID in the response?) using GET method
 
 ## Exercise 2
-Index a document with four fields - `title`, `rating`, `synopsis` and `release_date` for a movie Godfather (search IMDB for info)
+Index a document with four fields - `title`, `rating`, `synopsis` and `release_date` for a movie Godfather (search IMDB for info) with a document ID as 99. Retrieve the same document using GET
 
 
 
