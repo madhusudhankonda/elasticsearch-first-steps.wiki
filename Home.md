@@ -405,8 +405,14 @@ GET iphones/_mapping
   }
 }
 ```
-The `release_date` is surely not a `date` type! This is the reason why I advise you to create mappings before hand.
+The `release_date` is surely not a `date` type! This is the reason why I advise you to create mappings before hand. We will look at creation of custom mappings in due course. 
 
 
 ## Exercise 1
-Index a document with two fields - `title` and `release_date`
+Index a document with two fields - `title`, `rating`, `synopsis` and `release_date` for a movie Godfather (search IMDB for info)
+
+## Exercise 2
+Index a document with four fields - `title`, `rating`, `synopsis` and `release_date` for a movie Godfather (search IMDB for info)
+
+
+
