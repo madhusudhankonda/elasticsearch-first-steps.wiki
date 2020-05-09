@@ -34,3 +34,45 @@ GET books/_search?q=title:Java&sort=release_date
 
 NOTE: score=Null!!
 ```
+## Terms queries
+```
+POST books/_search?
+{
+  "_source": ["amazon_rating","author"],
+  "query": {
+    "term": {
+      "author": "joshua"
+    }
+  }
+}
+// Doesn't return results. Why? (clue - term query doesn't get analysed!)
+GET books/_search
+{
+  "query": {
+    "match": {
+      "author": "Joshua"
+    }
+  }
+}
+
+#IDs
+GET books/_search
+{
+  "query": {
+    "ids": {
+      "values": [1,2]
+    }
+  }
+}
+
+#terms
+GET books/_validate/query
+{
+  "query": {
+    "terms": {
+      "author": ["joshua","joseph"]
+    }
+  }
+}
+
+```
