@@ -118,4 +118,21 @@ GET books/_search
     }
   }
 }
+#Fuzzy
+GET books/_search
+{
+  "_source": false, 
+  "query": {
+    "fuzzy": {
+      "title": {
+        "value": "kaava",
+        "fuzziness": 2
+      }
+    }
+  },"highlight": {
+    "fields": {
+      "title": {}
+    }
+  }
+}
 ```
