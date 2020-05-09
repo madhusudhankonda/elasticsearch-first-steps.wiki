@@ -25,4 +25,10 @@ GET books/_search?q=title:Java edition:1&default_operator=OR
 
 // Ask for an explanation of the query
 GET books/_search?q=title:Java edition:1&default_operator=AND&explain=true
+
+// Sort descending
+GET books/_search?q=title:Java&sort=release_date:desc
+
+// Sort ascending by default or specify release_date:asc
+GET books/_search?q=title:Java&sort=release_date
 ```
