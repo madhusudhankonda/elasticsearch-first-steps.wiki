@@ -1,0 +1,28 @@
+# Search 
+
+We use Books dataset for these queries and exercises
+
+## Request URI Search
+
+Let's use the simple URI search for fetching a book whose title is Java and first edition:
+
+```
+// Search books whose title has Java word
+GET books/_search?q=title:Java
+
+// Only get me 2 results
+GET books/_search?q=title:Java&size=2
+
+//From 3rd page and two records per page
+GET books/_search?q=title:Java&size=2&from=3
+
+// Fetch for documents whos title is Java AND first edition.
+GET books/_search?q=title:Java AND edition:1
+
+//Default Operator is AND - so you can omit to specify between the fields - it's implicit. However, if you wish to do an OR, simply change the default_operator=OR
+
+GET books/_search?q=title:Java edition:1&default_operator=OR
+
+// Ask for an explanation of the query
+GET books/_search?q=title:Java edition:1&default_operator=AND&explain=true
+```
