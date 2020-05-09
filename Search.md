@@ -75,4 +75,47 @@ GET books/_validate/query
   }
 }
 
+#Range query
+GET books/_search
+{
+  "_source": "amazon_rating", 
+  "query": {
+    "range": {
+      "amazon_rating": {
+        "gte": 4.5,
+        "lte": 5
+      }
+    }
+  }
+}
+
+#Prefix  - should return Concurrency book!
+GET books/_search
+{
+  "_source": "title", 
+  "query": {
+    "prefix": {
+      "title": {
+        "value": "con"
+      }
+    }
+  }
+}
+
+# Wildcard with highlighting
+GET books/_search
+{
+  "_source": false, 
+  "query": {
+    "wildcard": {
+      "title": {
+        "value": "*st"
+      }
+    }
+  },"highlight": {
+    "fields": {
+      "title": {}
+    }
+  }
+}
 ```
