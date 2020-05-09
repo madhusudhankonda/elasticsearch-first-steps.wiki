@@ -31,4 +31,6 @@ GET books/_search?q=title:Java&sort=release_date:desc
 
 // Sort ascending by default or specify release_date:asc
 GET books/_search?q=title:Java&sort=release_date
+
+NOTE: score=Null!!
 ```
