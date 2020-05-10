@@ -436,28 +436,46 @@ GET books/_search
 ```
 Each of the clause can accept an array of the queries, for example, you can provide multiple term-level and full text queries inside any of these clauses as shown below:
 ```
-GET books/_search
+GET boooks/_search
 {
   "query": {
     "bool": {
-      "must": [
-        {}
-      ],
       "must_not": [
-        {}
+        {
+          "match": {
+            "FIELD": "TEXT"
+          }
+        },{
+          "term": {
+            "FIELD": {
+              "value": "VALUE"
+            }
+          }
+        }
       ],
       "should": [
-        {}
-      ],
-      "filter": [
-        {}
+        {
+          "range": {
+            "FIELD": {
+              "gte": 10,
+              "lte": 20
+            }
+          }
+        },{
+          "terms": {
+            "FIELD": [
+              "VALUE1",
+              "VALUE2"
+            ]
+          }
+        }
       ]
     }
-  }
+  }  
 }
-
-// you can use _validate API to find out the issue with the query: GET books/_validate/query?explain
 ```
+### Must clause
+
 The `must` clause can be put to work by matching tags for 'computer':
 ```
 GET books/_search
@@ -478,6 +496,8 @@ GET books/_search
   }
 }
 ```
+> If your query is throwing errors, you can use _validate API to find out the issues with the query: `GET books/_validate/query?explain`
+
 Let's add another query clause - this time our `must` match computer in `tags` as well as word java in the `title` (term query)
 ```
 # Must query 
@@ -504,3 +524,38 @@ GET books/_search
 }
 ```
 > Try changing the java to Java and see if the results are returned? (clue: Term vs Match query)
+
+> The `must` clause will add to the relevance score of the results 
+
+### Must-Not clause
+As the name suggests, the query shouldn't match the criteria specified in these clauses. For example, all documents authored by Joshua but rating no less than 4.5
+
+```
+GET books/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "author": "Joshua"
+          }
+        }
+      ],
+      "must_not": [
+        {
+          "range": {
+            "amazon_rating": {
+              "lt": 4.5
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+```
+### Should clause
+
+The `should` clause is an OR clause
+will add to the scoring as any document that matches to any of the should clause will increase the relevance score
