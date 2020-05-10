@@ -2,6 +2,28 @@
 
 Mapping is a process of creating the schema definitions for the type of documents that one would create. As we know each and every field of the document gets indexed by the server. Elasticsearch is clever enough to create appropriate data types for each one of these fields. It deduces the data types the second you index your first document! This is the reason why we call Elasticseach a Schemaless datastore. 
 
+## Field Datatypes:
+
+* Simple types: `text`, `boolean`,`long`,`date`, `double`,`keyword`,`ip`
+* Complex types: `object`, `nested`
+* Specialized types: `completion`,`geo_shapes`, `geo_point`
+
+Every attribute in a document will be either declared upfront or deduced with a type. For example, indexing the following document will have types as `text`, `long` and `date` accordingly:
+```
+PUT movies/_doc/1
+{
+  "title":"Godfather",
+  "rating":4.9,
+  "release_date":"1972/08/01"
+}
+title->text type
+rating->long type
+release_date->date type
+
+GET movies/_mapping will let you know the types.
+```
+Remember we didn't tell Elasticsearch the types yet. 
+
 ## Dynamic Mapping
 Let's create a document for the first time:
 
