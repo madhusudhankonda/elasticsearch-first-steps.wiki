@@ -305,7 +305,7 @@ GET books/_search
 ```
 ### Match Phrase
 
-Should we wish to search for a fixed phrase, Match-Phrase query is the one to rescue:
+Should we wish to search for a fixed phrase (in the same order), Match-Phrase query is the one to rescue:
 
 ```
 # Match Phrase - checks out exact phrase "and lambda expressions" in the synopsis field
@@ -338,4 +338,76 @@ GET books/_search
     }
   },"highlight": {"fields": {"synopsis": {}}}
 }
+
+// Match Phrase with slop setting 2
+#Match phrase with slop
+GET books/_search
+{
+  "_source": false,
+  "query": {
+    "match_phrase": {
+      "synopsis": {
+        "query": "including interfaces",
+        "slop": 2
+      }
+    }
+  },"highlight": {"fields": {"synopsis": {}}}
+}
+
+// now try swapping the words - interfaces including. Does this work? Order is important when searching using phrase search.
 ```
+### Match Phrase Prefix Query
+
+This query works matching the prefix of the last word in the query. 
+
+```
+##Match phrase prefix
+GET books/_search
+{
+  "query": {
+    "match_phrase_prefix": {
+      "tags": "boo"
+    }
+  },"highlight": {"fields": {"tags": {}}}
+}
+// This will return
+ "highlight" : {
+   "tags" : [
+     "Computer Science <em>Books</em>"
+   ]
+ }
+The "boo" matched with "Books"
+
+// Try setting the tags field to "Computer Sci"
+// Try setting the tags field to "Compu Sci"
+
+```
+
+## Compound Queries
+
+Compound queries are the combination of one or more leaf queries as well as compound queries themselves. This is the most advanced query DSL that one should for querying the data with complex criteria. 
+
+Elasticsearch provides five types of compound queries:
+
+* Boolean (by far the most useful)
+* Constant score
+* Function score
+* Disjunction max
+* Boosting
+
+We will cover Boolean and Constant score here
+
+### Boolean Query
+
+The Boolean query is the most popular and flexible compound query one can use to create set of complex criteria for searching data. As the name indicates it is a combination of boolean clauses with each clause having individual queries like term level or full-text queries we've seen so far. Each of these clauses will have a typed occurrence of `must`, `must_not`, `should` or `filer` clauses.
+
+* The `must` clause is an AND query where all the documents must match to the query criteria
+* The `must_not` clause is a NOT query where none of the documents must match to the query criteria
+* The `should` clause is an OR query where one of the documents must match the query criteria
+* The `filter` clause is a filter query where the documents must match the query criteria (similar to must clause) except that filter clause will not boost the matches 
+
+Note: the `must` and `should` clauses will contribute to the relevance scoring while `must_not` and `filter` will not.
+
+Let's see the Boolean Query in action.
+
+
