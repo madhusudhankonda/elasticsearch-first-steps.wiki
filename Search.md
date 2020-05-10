@@ -410,4 +410,97 @@ Note: the `must` and `should` clauses will contribute to the relevance scoring w
 
 Let's see the Boolean Query in action.
 
+### Bool query structure
 
+The `bool` query with empty clauses will look like this:
+```
+GET books/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {}
+      ],
+      "must_not": [
+        {}
+      ],
+      "should": [
+        {}
+      ],
+      "filter": [
+        {}
+      ]
+    }
+  }
+}
+```
+Each of the clause can accept an array of the queries, for example, you can provide multiple term-level and full text queries inside any of these clauses as shown below:
+```
+GET books/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {}
+      ],
+      "must_not": [
+        {}
+      ],
+      "should": [
+        {}
+      ],
+      "filter": [
+        {}
+      ]
+    }
+  }
+}
+
+// you can use _validate API to find out the issue with the query: GET books/_validate/query?explain
+```
+The `must` clause can be put to work by matching tags for 'computer':
+```
+GET books/_search
+{
+  "_source": false, 
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "tags": "computer"
+          }
+        }
+      ]
+    }
+  },"highlight": {
+    "fields": {"tags": {}}
+  }
+}
+
+// Let's add another query clause - must match computer in tags AND word java in the title(term query)
+
+# Must query 
+GET books/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "tags": "computer"
+          }
+        },
+        {
+          "term": {
+            "title": "java"
+          }
+        }
+      ]
+    }
+  },"highlight": {
+    "fields": {"tags": {},"title": {}}
+  }
+}
+// Try changing the java to Java and see if the results are returned? (clue: Term vs Match query)
+```
