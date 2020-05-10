@@ -27,6 +27,7 @@ The NAME field is a user-defined name so you can give your aggregation a suitabl
 * sum - to find the total sum of the value across the index
 * min, max - minimum or maximum of the available values
 * stats - a multi-valued aggregation which collates avg, sum, min, max and count in one go
+* Cardinality - fetching count of unique values
 
 We will look at Metric and Bucket Aggregations here.
 
@@ -102,6 +103,51 @@ GET covid/_search
   }
 }
 ```
+
+### Cardinality
+
+Cardinality returns the unique values for the set of documents, for eg in the following query, we expect to fetch list of countries (as our current dataset doesn't have much data, you may not see the obvious benefit - but try adding the data for various dates and check).
+````
+## cardinality
+GET covid/_search
+{
+  "size": 0, 
+  "aggs": {
+    "countries": {
+      "cardinality": {
+        "field": "country.keyword"
+      }
+    }
+  }
+}
+// Returns 
+ "aggregations" : {
+    "countries" : {
+      "value" : 10
+    }
+  }
+
+// Do the same for date - we should receive only one date as we index the data on a single date!
+GET covid/_search
+{
+  "size": 0, 
+  "aggs": {
+    "date": {
+      "cardinality": {
+        "field": "date"
+      }
+    }
+  }
+}
+
+// Unique date, as expected!
+ "aggregations" : {
+    "date" : {
+      "value" : 1
+    }
+  }
+
+````
 ### Top hits
 ```
 ## tophits
