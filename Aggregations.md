@@ -176,3 +176,18 @@ GET covid/_search
   }
 }
 ```
+
+## Bucket Aggregations
+
+Bucketing is a process of collecting data into interval buckets. For example, survey of adult groups according to their age bracket (20-30, 31-40,41-50 and so on) or movies according to the review ratings or  number of new houses constructed per month etc.
+
+There are at least two dozens of these aggregations out of the box, few below:
+
+* Histogram
+* IP Range
+* Range 
+* Terms
+* Filter
+and so on
+
+ 
