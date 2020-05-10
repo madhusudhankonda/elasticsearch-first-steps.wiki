@@ -142,15 +142,15 @@ GET books/_search
 ## Full-text Queries
 
 There are handful of full-text queries that Elasticsearch search API exposes:
-* Match query
 * Match all
+* Match query
 * Match Phrase
 * Match Phrase Prefix 
 * Multi match
-and others. Let's see few of them in action.
+and others. Let's see a few of them in action.
 
 ### Match_all Query
-Full-text queries work on fields that are unstructured. The `match_all` query, as the name suggests fetches ALL the documents - as the examples shown below indicate:
+Full-text queries work on fields that are unstructured. The `match_all` query, as the name suggests fetches ALL the documents - as the examples are shown below indicate:
 ```
 #Matchall books index
 GET books/_search
@@ -205,4 +205,53 @@ GET bo*/_search
   }
 }
 Try matching with the author as "Josh" - there wouldn't be any result. Why?:)
+```
+
+## Match Queries
+
+Match queries are the ones that would find documents that satisfies the given search criteria - usually body of the text.
+
+```
+#Match query - matches all books with given tags
+GET books/_search
+{
+  "query": {
+    "match": {
+      "tags": "Java programming"
+    }
+  },
+  "highlight": {"fields": {"tags": {}}}
+}
+#Match - run the same for explanation
+GET books/_search
+{
+  "explain": true, 
+   "query": {
+    "match": {
+      "tags": "Java programming"
+    }
+  },
+  "highlight": {"fields": {"tags": {}}}
+}
+
+```
+### Match with Operators
+The above query will be translated to Java OR programming. The OR is the default operator (rerun the same with highlight to find the operator in action)
+
+We can change the operator by adding an operator to the query clause. Do note there's a slight variation in defining the query clause, as demonstrated below:
+
+```
+GET books/_search
+{
+  "query": {
+    "match": {
+      "tags": {
+        "query": "Computer Elasticsearch",
+        "operator": "AND"
+      }
+    }
+  }, "highlight": {"fields": {"tags": {}}}
+}
+
+// Try NOT as an operator. Does it work? 
 ```
