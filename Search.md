@@ -141,8 +141,47 @@ GET books/_search
 
 ## Full-text Queries
 
-Full text queries work on fields which are unstructured. There a handful of queries predefined as the examples show below:
+There are handful of full-text queries that Elasticsearch search API exposes:
+* Match query
+* Match all
+* Match Phrase
+* Match Phrase Prefix 
+* Multi match
+and others. Let's see few of them in action.
+
+### Match_all Query
+Full-text queries work on fields that are unstructured. The `match_all` query, as the name suggests fetches ALL the documents - as the examples shown below indicate:
 ```
+#Matchall books index
+GET books/_search
+{
+  "query": {
+    "match_all": {}
+  }
+}
+
+#Match-all wildcard indices
+GET bo*/_search
+{
+  "query": {
+    "match_all": {}
+  }
+}
+
+#Match-all all indices - remember this brings ALL the documents across ALL the indices
+GET _search
+{
+  "query": {
+    "match_all": {}
+  }
+}
+#Match-all multi index query
+GET covid,books/_search
+{
+  "query": {
+    "match_all": {}
+  }
+}
 #Match
 GET books/_search
 {
@@ -158,4 +197,12 @@ GET books/_search
   }
 }
 
+#Match-all wildcard indices
+GET bo*/_search
+{
+  "query": {
+    "match_all": {"boost":"2.0"}
+  }
+}
+Try matching with the author as "Josh" - there wouldn't be any result. Why?:)
 ```
