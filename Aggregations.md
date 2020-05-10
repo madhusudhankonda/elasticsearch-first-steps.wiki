@@ -10,7 +10,11 @@ Aggregations in Elasticsearch primarily fall into four categories:
 
 We will look at Metric and Bucket Aggregations here.
 
-We base our aggregations on [Covid](https://github.com/madhusudhankonda/elasticsearch-first-steps/blob/master/datasets/covid-top10.json) data
+We base our aggregations on our sample [Covid](https://github.com/madhusudhankonda/elasticsearch-first-steps/blob/master/datasets/covid-top10.json) data
 ## Metric Aggregations
 
-These aggregations generate metrics such as sum, average, minimum, maximum, mean, mode on the given set of documents. Say we wish to find out 
+These aggregations generate metrics such as sum, average, minimum, maximum, mean, mode on the given set of documents. 
+
+```
+
+```
