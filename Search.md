@@ -766,12 +766,13 @@ GET books/_search
 ```
 ### Boosting Query
 
-This query helps to boost the scoring for certain queries while lowering the scores for other matches intentionally. It is comprised of two components: positive and negative blocks. We provide appropriate query criteria in these blocks - positive block is where you write your positive query that you'd want the higher scoring while the documents resulting from the negative block query will have an intentionally lowered score by using negative_boost parameter.
+This query helps to boost the scoring for certain queries while lowering the scores for other matches intentionally. It is comprised of two components: positive and negative blocks. We provide appropriate query criteria in these blocks - positive block is where you write your positive query that you'd want the higher scoring while the documents resulting from the negative block query will have an intentionally lowered score by using `negative_boost` parameter. The `negative_boost` parameter is a positive floating number between 0 to 1.
 
 Let's check out an example: We need to improve the scoring for all the documents which have 'Java' word in the title but the books written by Herbert Schildt should have a lower scoring (for no particular reason other than for demonstration purposed, Herbert!)
 
 ```
-## boosting
+## Boosting
+// Fetch all the Java titles but score lower for Herbet's titles by 0.5
 GET books/_search
 {
   "_source": ["title", "author"],
@@ -791,5 +792,6 @@ GET books/_search
     }
   },"highlight": {"fields": {"author": {}, "tags": {}}}
 }
-
 ```
+You can see the scoring for Herbert has been reduced from 0.3027879 (I've run the query with Cay as the author which will provide me the original score) to 0.15139395 -> which is derived by original_score * negative_boost
+> The `negative_boost` must be supplied between 0 and 1. Setting 0 as `negative_boost` will set the score of 0 for all matched documents while setting 1 will not alter the original scoring.
