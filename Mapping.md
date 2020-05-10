@@ -107,3 +107,67 @@ GET movies/_search
 // Will not work if the release_date isn't a date type
 ```
 
+## Explicit Mapping
+
+As you could imagine, we wish to control the mapping! We use PUT method with a `mappings` block. The `properties` block under this will have all our data types defined:
+```
+PUT movies
+{
+  "mappings": {
+    "properties": {
+      
+    }
+  }
+}
+```
+Let's create a movie mapping with appropriate data types for `title` and `release_date`
+
+```
+PUT movies_main
+{
+  "mappings": {
+    "properties": {
+      "title":{
+        "type": "text"
+      },
+      "release_date":{
+        "type": "date"
+      }
+    }
+  }
+}
+```
+If you want exact matches, we can use a `keyword` type (we will find out more about keyword searching a bit later):
+```
+PUT movies_with_keyword
+{
+  "mappings": {
+    "properties": {
+      "viewer_rating":{
+        "type": "keyword"
+      }
+    }
+  }
+}
+```
+Finally, all of the fields can also be set up with an alternative data type too - using 'fields' object. Sometime we may want a field to be analyzed (hence may declare `text`) but also wouldn't want it to be analyzed (so you declare as `keyword`)
+
+```
+PUT movies4
+{
+  "mappings": {
+    "properties": {
+      "title":{
+        "type": "text",
+        "fields": {
+          "raw":{
+            "type":"keyword"
+          }
+        }
+      }
+    }
+  }
+}
+```
+Basically, the title field in the above is now expressed as both `text` as well as `keyword`. You will need to access the raw field as `title.raw` for all search purposes.
+
