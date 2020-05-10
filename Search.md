@@ -477,9 +477,9 @@ GET books/_search
     "fields": {"tags": {}}
   }
 }
-
-// Let's add another query clause - must match computer in tags AND word java in the title(term query)
-
+```
+Let's add another query clause - this time our `must` match computer in `tags` as well as word java in the `title` (term query)
+```
 # Must query 
 GET books/_search
 {
@@ -502,5 +502,5 @@ GET books/_search
     "fields": {"tags": {},"title": {}}
   }
 }
-// Try changing the java to Java and see if the results are returned? (clue: Term vs Match query)
 ```
+> Try changing the java to Java and see if the results are returned? (clue: Term vs Match query)
