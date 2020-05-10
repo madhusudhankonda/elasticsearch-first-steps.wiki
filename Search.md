@@ -1,6 +1,6 @@
 # Search 
 
-We use Books dataset for these queries and exercises
+We use [Books](https://github.com/madhusudhankonda/elasticsearch-first-steps/blob/master/datasets/top-ten-tech-books-kibana.json) dataset for these queries and exercises
 
 ## Request URI Search
 
