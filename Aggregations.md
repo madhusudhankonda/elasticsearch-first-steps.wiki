@@ -48,3 +48,85 @@ GET covid/_search
   }
 }
 ```
+### Sum
+```
+GET covid/_search
+{
+  "size": 0, 
+  "aggs": {
+    "all_deaths": {
+      "sum": {
+        "field": "deaths"
+      }
+    }
+  }
+}
+```
+### Min and Max
+```
+GET covid/_search
+{
+  "size": 0, 
+  "aggs": {
+    "max_critical": {
+      "max": {
+        "field": "critical"
+      }
+    }
+  }
+}
+
+GET covid/_search
+{
+  "size": 0, 
+  "aggs": {
+    "min_cases": {
+      "min": {
+        "field": "cases"
+      }
+    }
+  }
+}
+```
+### All Stats
+
+```
+GET covid/_search
+{
+  "aggs": {
+    "all_stats": {
+      "stats": {
+        "field": "deaths"
+      }
+    }
+  }
+}
+```
+### Top hits
+```
+## tophits
+GET covid/_search
+{
+  "aggs": {
+    "mytophits": {
+      "terms": {
+        "field": "deaths",
+        "size": 10
+      },
+      "aggs": {
+        "tops": {
+          "top_hits": {
+            "sort": [{
+              "deaths":"asc"
+                }
+              ],
+              "_source": {
+                "includes": "country"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+```
