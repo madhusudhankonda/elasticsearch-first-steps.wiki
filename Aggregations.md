@@ -179,7 +179,7 @@ GET covid/_search
 
 ## Bucket Aggregations
 
-Bucketing is a process of collecting data into interval buckets. For example, survey of adult groups according to their age bracket (20-30, 31-40,41-50 and so on) or movies according to the review ratings or  number of new houses constructed per month etc.
+Bucketing is a process of collecting data into interval buckets. For example, a survey of adult groups according to their age bracket (20-30, 31-40,41-50, and so on) or movies according to the review ratings or number of new houses constructed per month, etc.
 
 There are at least two dozens of these aggregations out of the box, few below:
 
@@ -190,4 +190,149 @@ There are at least two dozens of these aggregations out of the box, few below:
 * Filter
 and so on
 
- 
+### Histogram
+The Histogram creates a bucket on a numerical value by going over all the documents. For example, we wish to categorize all the titles based on their ratings (0.5 increments), we wish to create
+
+```
+GET covid/_search
+{
+  "size": 0,
+  "aggs": {
+    "his": {
+      "histogram": {
+        "field": "deaths",
+        "interval": 5000,
+        "min_doc_count": 1
+      }
+    }
+  }
+}
+// Response
+"aggregations" : {
+    "his" : {
+      "buckets" : [
+        {
+          "key" : 0.0,
+          "doc_count" : 1
+        },
+        {
+          "key" : 5000.0,
+          "doc_count" : 3
+        },
+        {
+          "key" : 10000.0,
+          "doc_count" : 1
+        },
+        {
+          "key" : 25000.0,
+          "doc_count" : 2
+        },
+        {
+          "key" : 30000.0,
+          "doc_count" : 2
+        },
+        {
+          "key" : 80000.0,
+          "doc_count" : 1
+        }
+      ]
+    }
+  }
+
+#Rating Histogram for Books
+GET books/_search
+{
+  "aggs": {
+    "rating_histogram": {
+      "histogram": {
+        "field": "amazon_rating",
+        "interval": 0.5
+      }
+    }
+  }
+}
+
+//Response:
+ "aggregations" : {
+    "rating_histogram" : {
+      "buckets" : [
+        {
+          "key" : 3.5,
+          "doc_count" : 1
+        },
+        {
+          "key" : 4.0,
+          "doc_count" : 5
+        },
+        {
+          "key" : 4.5,
+          "doc_count" : 3
+        }
+      ]
+    }
+  }
+```
+### Range Bucketing
+
+Here we can define a set of buckets based on pre-defined ranges. 
+
+For example, should we wish to segregate the covid deaths into various categories of our own choice for example deaths up to 5000, 5000-25000, 25000-50000, 50000-100000, we can define those ranges using this type. Follow the example below:
+
+```
+## Range bucket
+GET covid/_search
+{
+  "size": 0, 
+  "aggs": {
+    "range": {
+      "range": {
+        "field": "deaths",
+        "ranges": [
+          {"to": 5000},
+          {"from": 5000,"to": 10000},
+          {"from": 10000,"to": 20000},
+          {"from": 20000,"to": 50000},
+          {"from": 50000}
+        ]
+      }
+    }
+  }
+}
+
+// Response:
+"aggregations" : {
+    "range" : {
+      "buckets" : [
+        {
+          "key" : "*-5000.0",
+          "to" : 5000.0,
+          "doc_count" : 1
+        },
+        {
+          "key" : "5000.0-10000.0",
+          "from" : 5000.0,
+          "to" : 10000.0,
+          "doc_count" : 3
+        },
+        {
+          "key" : "10000.0-20000.0",
+          "from" : 10000.0,
+          "to" : 20000.0,
+          "doc_count" : 1
+        },
+        {
+          "key" : "20000.0-50000.0",
+          "from" : 20000.0,
+          "to" : 50000.0,
+          "doc_count" : 4
+        },
+        {
+          "key" : "50000.0-*",
+          "from" : 50000.0,
+          "doc_count" : 1
+        }
+      ]
+    }
+  }
+}
+```
