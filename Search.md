@@ -295,12 +295,47 @@ GET books/_search
 
 // Response
 {
-          "synopsis" : [
-            "Core <em>Java</em> Volume I – Fundamentals is a <em>Java</em> reference book t..."
-          ],
-          "tags" : [
-            "Programming Languages, <em>Java</em> Programming"
-          ]
-        }
+  "synopsis" : [
+    "Core <em>Java</em> Volume I – Fundamentals is a <em>Java</em> reference book t..."
+  ],
+  "tags" : [
+    "Programming Languages, <em>Java</em> Programming"
+  ]
+}
 ```
+### Match Phrase
 
+Should we wish to search for a fixed phrase, Match-Phrase query is the one to rescue:
+
+```
+# Match Phrase - checks out exact phrase "and lambda expressions" in the synopsis field
+GET books/_search
+{
+  "_source": false,
+  "query": {
+    "match_phrase": {
+      "synopsis": "and lambda Expressions"
+    }
+  },"highlight": {"fields": {"synopsis": {}}}
+}
+
+// Try removing the lambda from the phrase and see what happens?
+```
+### Match Phrase with slop
+
+Slop setting allows the match phrase to be a bit more lenient when the search for a phrase. That is, instead of search the exact phrase, slop tells the Elasticsearch to ignore n number of words based on the slop setting. Let's rerun the same example as above this time, remove lambda from the query but add slop as 1:
+```
+#Match phrase with slop
+GET books/_search
+{
+  "_source": false,
+  "query": {
+    "match_phrase": {
+      "synopsis": {
+        "query": "and expressions",
+        "slop": 1
+      }
+    }
+  },"highlight": {"fields": {"synopsis": {}}}
+}
+```
