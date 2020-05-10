@@ -717,9 +717,50 @@ GET books/_search
       }
     ]
 
-The score attribute has increased!
+// The score attribute has increased, did you notice?!
 ```
 ## All clauses combined
-Now let's combine, must, must_not and should together:
+Now let's combine, must, must_not and should together. We will find all books written by Joshua (`must`), but no less than 4.5 ratings (`must_not`) and tagged with Java (`should`) and only books after2015-01-01 (`filter`).
 
-
+```
+// Match books written by Joshua, must not have any rating less than 4.5, should have java in tags and filter by release_date
+GET books/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "author": "Joshua"
+          }
+        }
+      ],
+      "must_not": [
+        {
+          "range": {
+            "amazon_rating": {
+              "lte": 4.5
+            }
+          }
+        }
+      ],
+      "should": [
+        {
+          "match": {
+            "tags": "Java"
+          }
+        }
+      ],
+      "filter": [
+        {
+          "range": {
+            "release_date": {
+              "gt": "2015-01-01"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+```
