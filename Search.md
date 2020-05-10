@@ -764,3 +764,32 @@ GET books/_search
   }
 }
 ```
+### Boosting Query
+
+This query helps to boost the scoring for certain queries while lowering the scores for other matches intentionally. It is comprised of two components: positive and negative blocks. We provide appropriate query criteria in these blocks - positive block is where you write your positive query that you'd want the higher scoring while the documents resulting from the negative block query will have an intentionally lowered score by using negative_boost parameter.
+
+Let's check out an example: We need to improve the scoring for all the documents which have 'Java' word in the title but the books written by Herbert Schildt should have a lower scoring (for no particular reason other than for demonstration purposed, Herbert!)
+
+```
+## boosting
+GET books/_search
+{
+  "_source": ["title", "author"],
+  "query": {
+    "boosting": {
+      "positive": {
+        "match": {
+          "title": "Java"
+        }
+      },
+      "negative": {
+        "match": {
+          "author":  "Herbert"
+        }
+      },
+      "negative_boost": 0.5
+    }
+  },"highlight": {"fields": {"author": {}, "tags": {}}}
+}
+
+```
