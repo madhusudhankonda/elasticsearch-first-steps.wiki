@@ -559,3 +559,167 @@ GET books/_search
 
 The `should` clause is an OR clause
 will add to the scoring as any document that matches to any of the should clause will increase the relevance score
+
+```
+#Shoud
+GET books/_search
+{
+  "_source": false, 
+  "query": {
+    "bool": {
+      "should": [
+        {
+          "match": {
+            "title": "Elasticsearch"
+          }
+        },{
+          "term": {
+            "author": {
+              "value": "joshua"
+            }
+          }
+        }
+        
+      ]
+    }
+  },"highlight": {"fields": {"title": {},"author": {}}}
+}
+
+```
+
+the above will try to match all the titles with "Elasticsearch" word in it, and obviously the query fails. But of course, there's another clause attached to the `should` query the `term` query. This will try to fetch the documents matching with the author as Joshua. As you can expect, the above query will return the results as one of the queries match the criteria (as opposed to `must` where all conditions must be satisfied).
+
+As an exercise, change the match query to include 'Java' instead of Elasticsearch - do you see any difference in the relevance score? (The relevance will be scored higher when all the `should` clauses are matched!
+
+## Filter clause
+
+Similar to the `must` clause, the `filter` clause fetches all the documents which match the criteria. The only difference is the `filter` clause runs in a filter context and hence as you'd expect no relevance scores are added to the document results. 
+
+Let's match all the documents with the first edition - this time we use `filter` clause
+```
+// Search for all 1st edition books
+GET books/_search
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "edition": 1
+          }
+        }
+      ]
+    }
+  }
+}
+```
+> Scoring will be ignored for `filter` queries
+You can create multiple filters, as demonstrated in the snippet below:
+```
+// Fetch the 3rd edition books written by Joshua
+GET books/_search
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "edition": 3
+          }
+        },{
+          "match":{
+            "author":"Joshua"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+We can combine `must` and filter as shown below:
+```
+GET books/_search
+{
+  "_source":false, 
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "author": "Joshua"
+          }
+        }
+      ],
+      "filter": [
+        {
+          "term": {
+            "edition": 1
+          }
+        }
+      ]
+    }
+  },"highlight": {
+    "fields": {"author": {}, "edition": {}}
+  }
+}
+// Response - do keep a note of the score
+"hits" : [
+  {
+    "_index" : "books",
+    "_type" : "_doc",
+    "_id" : "6",
+    "_score" : 0.81000566,
+    "highlight" : {
+    "author" : [
+    "Brian Goetz with Tim Peierls, <em>Joshua</em> Bloch, Joseph Bowbeer, David Holmes, and Doug Lea"
+    ]
+   }
+ }
+]
+``` 
+The response indicates the score for the result is merely 0.8. As we discussed, `filter` is similar to `must` query except that it's not run in a query context. So, why don't we add the filter clause to must clause as a second `must` clause:
+
+```
+// We've moved the filter criteria to the must clause
+GET books/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "match": {
+            "author": "Joshua"
+          }
+        },{
+          "term": {
+            "edition": {
+              "value": 1
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+
+//Response
+"hits" : [
+      {
+        "_index" : "books",
+        "_type" : "_doc",
+        "_id" : "6",
+        "_score" : 1.8100057,
+        "highlight" : {
+          "author" : [
+            "Brian Goetz with Tim Peierls, <em>Joshua</em> Bloch, Joseph Bowbeer, David Holmes, and Doug Lea"
+          ]
+        }
+      }
+    ]
+
+The score attribute has increased!
+```
+## All clauses combined
+Now let's combine, must, must_not and should together:
+
+
