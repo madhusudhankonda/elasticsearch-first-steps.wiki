@@ -255,7 +255,8 @@ GET books/_search
 
 // Try NOT as an operator. Does it work? (refer to the Operator spec: https://www.javadoc.io/doc/org.elasticsearch/elasticsearch/5.0.0/org/elasticsearch/index/query/Operator.html)
 ```
-### Match with spelling mistakes
+### Match with spelling mistakes (fuzziness)
+
 We can match documents even with spelling mistakes - fuzziness. Elasticsearch implements Levenshtein Edit Distance to apply the fuzziness. If the fuzziness to be defined as 1, one spelling mistake can be forgiven: like when we search for Compuuter. Follow the example below: 
 
 ```
@@ -273,6 +274,33 @@ GET books/_search
   }, "highlight": {"fields": {"tags": {}}}
 }
 
-// Exercise: try with two spelling mistakes: Compuutter for eg!
+// Exercise: try with two spelling mistakes: Compuutter for eg
 ```
-### With Fu
+### Match against multiple fields
+
+We may need to match a text against multiple fields of a document. This is where multi-match query comes handy
+
+```
+# Multimatch
+GET books/_search
+{
+  "_source": false, 
+  "query": {
+    "multi_match": {
+      "query": "Java",
+      "fields": ["tags","synopsis"]
+    }
+  }, "highlight": {"fields": {"tags": {},"synopsis": {}}}
+}
+
+// Response
+{
+          "synopsis" : [
+            "Core <em>Java</em> Volume I – Fundamentals is a <em>Java</em> reference book t..."
+          ],
+          "tags" : [
+            "Programming Languages, <em>Java</em> Programming"
+          ]
+        }
+```
+
