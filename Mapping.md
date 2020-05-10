@@ -61,7 +61,27 @@ GET movies/_mapping
 ```
 The response indicates that the Elasticsearch created appropriate data types for `release_date` and `title`
 
-However, let's blow off this index and re-create once again by indexing the same document - except this time we change the format of the release_date (from 1972/08/24 to 24/08/1972). Retrieve the mapping again but this time you see the release_date is a text type! Huh!
-```
+However, let's blow off this index and re-create once again by indexing the same document - except this time we change the format of the release_date (from 1972/08/24 to 24/08/1972). Retrieve the mapping again but this time you see the release_date is a text type! Huh! 
 
+This is because Elasticsearch can only understand a field as a `date` type if it's a particular format like yyyy/MM/dd or yyyy-MM-dd. 
+
+If the field is inferred wrong type, date maths including the sorting will not work!
+
+```
+GET movies/_search
+{
+  "query": {
+    "match": {
+      "title":"Godfather"
+    }
+  },"sort": [
+    {
+      "release_date": {
+        "order": "asc"
+      }
+    }
+  ]
+}
+// Will not work if the release_date isn't a date type
+```
 
