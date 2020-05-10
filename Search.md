@@ -34,6 +34,8 @@ GET books/_search?q=title:Java&sort=release_date
 
 NOTE: score=Null!!
 ```
+We have been using URI to pass all our parameters so far. There's another and in fact the preferred mechanism to invoke search - using Query DSL. The following are examples of such queries.
+
 ## Terms queries
 ```
 POST books/_search?
@@ -89,7 +91,7 @@ GET books/_search
   }
 }
 
-#Prefix  - should return Concurrency book!
+#Prefix  - should return the Concurrency book!
 GET books/_search
 {
   "_source": "title", 
@@ -135,4 +137,25 @@ GET books/_search
     }
   }
 }
+```
+
+## Full-text Queries
+
+Full text queries work on fields which are unstructured. There a handful of queries predefined as the examples show below:
+```
+#Match
+GET books/_search
+{
+  "explain": true, 
+  "query": {
+    "match": {
+      "author": "Joshua"
+    }
+  }, "highlight": {
+    "fields": {
+      "author": {}
+    }
+  }
+}
+
 ```
