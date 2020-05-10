@@ -253,5 +253,26 @@ GET books/_search
   }, "highlight": {"fields": {"tags": {}}}
 }
 
-// Try NOT as an operator. Does it work? 
+// Try NOT as an operator. Does it work? (refer to the Operator spec: https://www.javadoc.io/doc/org.elasticsearch/elasticsearch/5.0.0/org/elasticsearch/index/query/Operator.html)
 ```
+### Match with spelling mistakes
+We can match documents even with spelling mistakes - fuzziness. Elasticsearch implements Levenshtein Edit Distance to apply the fuzziness. If the fuzziness to be defined as 1, one spelling mistake can be forgiven: like when we search for Compuuter. Follow the example below: 
+
+```
+// With Fuzziness (see the spelling mistake in the query) - Levenshtein Edit Distance 
+GET books/_search
+{
+  "query": {
+    "match": {
+      "tags": {
+        "query": "Compuuter Elasticsearch",
+        "operator": "OR",
+        "fuzziness": 1
+      }
+    }
+  }, "highlight": {"fields": {"tags": {}}}
+}
+
+// Exercise: try with two spelling mistakes: Compuutter for eg!
+```
+### With Fu
