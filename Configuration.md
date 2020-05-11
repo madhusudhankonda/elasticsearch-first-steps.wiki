@@ -10,7 +10,7 @@ If you wish to start a second node on your machine with the same binary, you hav
 
 > Running a second node on the same machine is not encouraged
 
-
+### Providing the Paths
 ```
 elasticsearch -Epath.data=c:\dev\temp\data -Epath.logs=c:\dev\temp\logs
 ```
