@@ -138,3 +138,16 @@ PUT *cars/_alias/all_cars
 
 // now you can search against all_cars instead of 10 different individual aliases
 ```
+## Aliases API 
+
+Aliases API can perform multiple actions such as adding and removing aliases as well as removing an index:
+```
+POST /_aliases
+{
+    "actions" : [
+        { "remove": { "index": "vintage_cars", "alias": "vintage_cars_alias" } },
+        { "add":  { "index": "vintage_cars2", "alias": "vintage_cars_alias" } }
+    ]
+}
+// here we remove an aliase vintage_cars_alias against vintage_cars and reassign it to new vintage_cars2
+```
