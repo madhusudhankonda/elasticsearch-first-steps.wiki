@@ -16,5 +16,8 @@ elasticsearch -Epath.data=c:\dev\temp\data -Epath.logs=c:\dev\temp\logs
 ```
 
 ### Using ES_PATH_CONF
-TBD
-`ES_PATH_CONF=node2_conf ./elasticsearch` where node2_config if your configuration settings directory for node2
+Create a node_conf directory, with all the relevant setting files (elasticsearch.yml, jvm options, log4j settings). On your installation directory, specify the path to this directory using the `ES_PATH_CONF` when executing the binary. Elasticsearch will pick up the configuration from this directory and run the node.
+```
+ES_PATH_CONF=node2_conf ./elasticsearch
+```
+where node2_config if your configuration settings directory for node2
