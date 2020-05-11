@@ -1,7 +1,7 @@
 Welcome to the elasticsearch-first-steps Online Training Session!
 
 ## Lessons
-* [Home](https://github.com* /madhusudhankonda/elasticsearch-first-steps/wiki/1.-Home)
+* [Home](https://github.com/madhusudhankonda/elasticsearch-first-steps/wiki/1.-Home)
 * [Configuration](https://github.com/madhusudhankonda/elasticsearch-first-steps/wiki/2.-Configuration)
 * [Playtime!](https://github.com/madhusudhankonda/elasticsearch-first-steps/wiki/3.-Let's-Play)
 * [Indexing Operations](https://github.com/madhusudhankonda/elasticsearch-first-steps/wiki/4.-Indexing-Operations)
