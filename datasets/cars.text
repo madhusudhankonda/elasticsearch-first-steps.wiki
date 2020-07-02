@@ -1,0 +1,18 @@
+PUT cars/_doc/1
+{
+  "make":"Maserati",
+  "model":"GranTurismo Sport"
+}
+
+PUT cars/_doc/2
+{
+    "make":"Toyota",
+    "model":"Avensis"
+}
+
+PUT cars/_doc/3
+{
+    "make":"BMW",
+    "model":"X5"
+}
+
